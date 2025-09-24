@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard Realtime - Andressa</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Dexie (IndexedDB wrapper) -->
+  <script src="https://cdn.jsdelivr.net/npm/dexie@3/dist/dexie.min.js"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+  <div class="max-w-6xl mx-auto">
+    <header class="mb-6">
+      <h1 class="text-3xl font-bold text-gray-800">Dashboard Realtime</h1>
+      <p class="text-sm text-gray-600">Exemplo de dashboard com Chart.js, armazenamento local (Dexie) e dados em tempo real simulados.</p>
+    </header>
+
+    <section class="grid md:grid-cols-3 gap-6">
+      <div class="md:col-span-2 bg-white rounded-2xl shadow p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-semibold">Gráfico de Séries Temporais</h2>
+          <div class="flex items-center gap-2">
+            <button id="btn-toggle" class="px-3 py-1 rounded bg-blue-600 text-white text-sm">Parar</button>
+            <button id="btn-clear" class="px-3 py-1 rounded bg-red-500 text-white text-sm">Limpar dados</button>
+          </div>
+        </div>
+        <canvas id="chart" height="120"></canvas>
+        <div class="mt-4 flex gap-2 items-center">
+          <input id="manual-value" type="number" placeholder="Valor manual" class="px-3 py-2 rounded border w-40" />
+          <button id="btn-add" class="px-3 py-2 rounded bg-green-600 text-white">Adicionar</button>
+          <label class="text-sm text-gray-500 ml-auto">Taxa: <span id="rate-label">1s</span></label>
+        </div>
+      </div>
+
+      <aside class="bg-white rounded-2xl shadow p-4">
+        <h3 class="font-semibold mb-2">Últimos pontos</h3>
+        <ul id="points-list" class="space-y-2 text-sm text-gray-700 h-64 overflow-auto"></ul>
+        <div class="mt-4">
+          <label class="block text-xs text-gray-500">Simular cada</label>
+          <select id="rate" class="mt-1 px-2 py-1 rounded border w-full">
+            <option value="1000">1s</option>
+            <option value="2000">2s</option>
+            <option value="5000">5s</option>
+            <option value="10000">10s</option>
+          </select>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="mt-6 text-xs text-gray-500">
+      Projeto demo — usa armazenamento local (IndexedDB).
+    </footer>
+  </div>
+
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
